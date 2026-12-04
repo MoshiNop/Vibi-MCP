@@ -26,6 +26,7 @@ Copy the project folder (for example, to `D:\Tools\Vibi-MCP` or `C:\Users\<Name>
 - `vibi_mcp/` (`__init__.py`, `client.py`, `server.py`, `srt_utils.py`)
 - `tests/` (`test_server.py`)
 - `configure_claude.py`
+- `install_requirements.bat`
 - `connect_claude_desktop.bat`
 - `start_server.bat`
 - `requirements.txt`
@@ -64,22 +65,37 @@ The **only file you create/edit** on the new PC is **`.env`** in the project roo
    - `VIBI_OUTPUT_DIR`: Where generated `.mp3`, `.mp4`, and `.srt` files are saved by default (can be relative like `./Vibi-audio` or an absolute Windows path).
    - `VIBI_BEARER_TOKEN`: Optional; leave blank unless you want Claude to call `/v1/api-keys` or `/v1/api-keys/regenerate`.
 
-*(Tip: If you skip creating `.env` manually, `connect_claude_desktop.bat` and `start_server.bat` will prompt you for your API key on first run and create `.env` automatically — you can then edit `VIBI_OUTPUT_DIR` in `.env` if you want a custom folder.)*
+*(Tip: If you skip creating `.env` manually, `install_requirements.bat` will prompt you for your API key and output folder on first run and create `.env` automatically.)*
 
 ---
 
-## 4. How to Install & Start on the New PC
+## 4. How to Install & Start on the New PC (3 `.bat` Files)
 
-### A. Connect to Claude Desktop (One-Click)
-1. Double-click **`connect_claude_desktop.bat`** inside the project folder.
-   - Creates `.venv` and installs `requirements.txt` (`mcp`, `httpx`, `python-dotenv`, `imageio-ffmpeg`, `pytest`, `pytest-asyncio`).
+### Step 1: Install & Verify Everything
+1. Double-click **`install_requirements.bat`**.
+   - Checks Python, creates `.venv`, and installs `requirements.txt`.
+   - Prompts for your API key & output folder if `.env` is missing, and creates the output directory.
+   - Verifies bundled `ffmpeg`, tests `VIBI_API_KEY` against Vibi Pro, and runs `pytest` self-tests.
+
+### Step 2: Connect Claude Desktop (or Other Agents)
+1. Double-click **`connect_claude_desktop.bat`**.
    - Reads `VIBI_API_KEY` and `VIBI_OUTPUT_DIR` from `.env`.
    - Automatically detects and updates Claude Desktop's `claude_desktop_config.json` (backing up the existing file first).
+   - Prints the exact `stdio` command for connecting other MCP agents (Claude Code CLI, Cursor, Windsurf, etc.).
 2. **Fully quit Claude Desktop** (right-click the Claude icon in the Windows system tray → **Quit**, or end `Claude.exe` in Task Manager) and reopen it.
 3. Open a new chat and ask:
    > *"Check my Vibi credits and list 5 English voices."*
 
 > **Note:** Claude Desktop automatically starts and stops the `vibi-audio` server in the background via `stdio`. You do **not** need to leave `start_server.bat` open when using Claude Desktop.
+
+### Step 3: Start Standalone HTTP Server (Optional / Other HTTP Agents)
+If you want to connect any HTTP MCP client or run the server manually:
+1. Double-click **`start_server.bat`**.
+2. It verifies `VIBI_API_KEY` against `https://api.vibi.pro/v1/auth/me` and starts the server at:
+   ```text
+   http://127.0.0.1:8765/mcp
+   ```
+   Press `Ctrl+C` in that terminal window to stop it.
 
 ---
 

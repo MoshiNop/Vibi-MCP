@@ -4,23 +4,15 @@ A Python MCP (Model Context Protocol) server that connects **Claude Desktop** an
 
 ---
 
-## One-Click Setup & Launch
+## One-Click Setup & Launch (3 `.bat` Scripts)
 
-### Option A: Connect directly to Claude Desktop (Recommended)
-1. Double-click **`connect_claude_desktop.bat`**.
-2. On first run, paste your Vibi Pro API key (`xi-api-key`) when prompted.
-3. Restart **Claude Desktop**.
+1. **`install_requirements.bat`** — Verifies Python, creates `.venv`, installs dependencies, sets up `.env` & output folder, verifies `ffmpeg` and your Vibi API key, and runs self-tests.
+2. **`connect_claude_desktop.bat`** — Registers `vibi-audio` in Claude Desktop (MSIX & classic paths) and prints the command to connect any other `stdio` agent (Claude Code CLI, Cursor, Windsurf, etc.). Restart Claude Desktop after running.
+3. **`start_server.bat`** — Starts the standalone HTTP MCP server at `http://127.0.0.1:8765/mcp` (`streamable-http` transport) so any HTTP-capable agent/client can connect.
 
-Claude Desktop will automatically launch and manage the MCP server (`stdio` transport) whenever you chat, and all Vibi Audio tools will appear in Claude's tools menu.
-
-### Option B: One-Click Standalone HTTP MCP Server
-1. Double-click **`start_server.bat`**.
-2. It verifies your API key and credit balance, then starts the MCP server at:
-   `http://127.0.0.1:8765/mcp` (`streamable-http` transport).
-
-### Option C: Claude Code CLI
+### Claude Code CLI (or any `stdio` MCP client)
 ```bash
-claude mcp add vibi-audio -e VIBI_API_KEY=YOUR_API_KEY -- "E:\Projects\MCP\.venv\Scripts\python.exe" -m vibi_mcp.server
+claude mcp add -s user vibi-audio -e VIBI_API_KEY=YOUR_API_KEY -e VIBI_OUTPUT_DIR="E:\Projects\MCP\Vibi-audio" -e PYTHONPATH="E:\Projects\MCP" -- "E:\Projects\MCP\.venv\Scripts\python.exe" -m vibi_mcp.server
 ```
 
 ---

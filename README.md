@@ -29,10 +29,10 @@ claude mcp add vibi-audio -e VIBI_API_KEY=YOUR_API_KEY -- "E:\Projects\MCP\.venv
 
 | Category | Tools |
 |---|---|
-| **Account & API Keys** | `get_account_info`, `get_api_key`, `regenerate_api_key` |
+| **Account, Config & API Keys** | `get_server_info`, `get_account_info`, `get_api_key`, `regenerate_api_key` |
 | **Discovery** | `list_models`, `list_languages`, `list_elevenlabs_default_voices`, `list_elevenlabs_shared_voices`, `list_minimax_system_voices`, `list_capcut_system_voices` |
 | **Voice Cloning (MiniMax)** | `list_minimax_cloned_voices`, `clone_minimax_voice`, `retry_minimax_voice_clone`, `delete_minimax_cloned_voice` |
-| **Text to Speech & Workflows** | `text_to_speech` (raw text or `.txt`/`.md`/`.srt`), `split_scenes_to_speech`, `srt_to_speech` (`timed` or `continuous`), `get_tts_history`, `get_tts_task`, `retry_tts_task`, `delete_tts_task` |
+| **Text to Speech & Workflows** | `text_to_speech` (raw text or `.txt`/`.md`/`.srt`), `split_scenes_to_speech`, `srt_to_speech` (`native` default single task, `continuous`, or `local_stitch`), `get_tts_history`, `get_tts_task`, `retry_tts_task`, `delete_tts_task` |
 | **Dialogue** | `create_dialogue` (multi-speaker scripts across ElevenLabs, MiniMax, and CapCut) |
 | **AI Dubbing** | `dub_media` (3-step chunked upload for video/audio up to 2GB + `.srt` export), `get_dubbing_history`, `get_dubbing_task`, `retry_dubbing_task`, `delete_dubbing_task` |
 | **Speech to Text** | `speech_to_text` (Scribe v2, diarization, keyterms, entity detection/redaction, `.srt`/`.txt`/`.docx`/`.html`/`.pdf` exports), `get_transcription`, `list_transcriptions`, `delete_transcription` |
@@ -49,4 +49,10 @@ claude mcp add vibi-audio -e VIBI_API_KEY=YOUR_API_KEY -- "E:\Projects\MCP\.venv
 - **Multi-Speaker Dialogue:** *"Create a podcast dialogue between Alice and Bob using two different voices with a 0.5s pause between turns."*
 - **Voice Cloning:** *"Clone a MiniMax voice from `D:\samples\my_voice.mp3` named 'Narrator' and read this paragraph with it."*
 
-Generated files are saved to `E:\Projects\MCP\output\` (or any `output_path` you specify).
+Generated files are saved to the directory configured in `VIBI_OUTPUT_DIR` (or `./output` by default).
+
+---
+
+## Deploying on Another PC
+
+See [SETUP_ANOTHER_PC.md](SETUP_ANOTHER_PC.md).

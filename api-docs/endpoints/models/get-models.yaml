@@ -1,0 +1,143 @@
+# GET /v1/models
+# Get TTS models
+
+method: GET
+path: /v1/models
+group: Models
+title: Get models
+description: Get all available TTS models. Defaults to ElevenLabs models. Pass provider=minimax for MiniMax or provider=capcut for CapCut models.
+order: 1
+
+# Authentication
+auth:
+  type: xi-api-key
+  required: true
+
+# Path Parameters
+path_parameters: []
+
+# Query Parameters
+query_parameters:
+  - name: provider
+    type: string
+    required: false
+    description: Provider to get models for. Defaults to ElevenLabs. Use "minimax" for MiniMax or "capcut" for CapCut models.
+
+# Request Body
+request_body: null
+
+# Code Examples
+examples:
+  curl: |
+    # ElevenLabs models (default)
+    curl -X GET "https://api.vibi.pro/v1/models" \
+      -H "xi-api-key: YOUR_API_KEY"
+
+    # MiniMax models
+    curl -X GET "https://api.vibi.pro/v1/models?provider=minimax" \
+      -H "xi-api-key: YOUR_API_KEY"
+
+    # CapCut models
+    curl -X GET "https://api.vibi.pro/v1/models?provider=capcut" \
+      -H "xi-api-key: YOUR_API_KEY"
+
+  javascript: |
+    // ElevenLabs models (default)
+    const response = await fetch('https://api.vibi.pro/v1/models', {
+      method: 'GET',
+      headers: { 'xi-api-key': 'YOUR_API_KEY' }
+    });
+    const data = await response.json();
+
+    // MiniMax models
+    const mmResponse = await fetch('https://api.vibi.pro/v1/models?provider=minimax', {
+      method: 'GET',
+      headers: { 'xi-api-key': 'YOUR_API_KEY' }
+    });
+    const mmData = await mmResponse.json();
+
+    // CapCut models
+    const ccResponse = await fetch('https://api.vibi.pro/v1/models?provider=capcut', {
+      method: 'GET',
+      headers: { 'xi-api-key': 'YOUR_API_KEY' }
+    });
+    const ccData = await ccResponse.json();
+
+  python: |
+    import requests
+
+    headers = {'xi-api-key': 'YOUR_API_KEY'}
+
+    # ElevenLabs models (default)
+    response = requests.get('https://api.vibi.pro/v1/models', headers=headers)
+    data = response.json()
+
+    # MiniMax models
+    response = requests.get('https://api.vibi.pro/v1/models', params={'provider': 'minimax'}, headers=headers)
+    data = response.json()
+
+    # CapCut models
+    response = requests.get('https://api.vibi.pro/v1/models', params={'provider': 'capcut'}, headers=headers)
+    data = response.json()
+
+# Responses
+responses:
+  - status: 200
+    description: ElevenLabs models (default)
+    example: |
+      [
+        {
+          "model_id": "eleven_v3",
+          "name": "Eleven v3",
+          "description": "Our highly expressive model. Supports 70+ languages. Requires more prompt engineering than our previous models.",
+          "can_do_text_to_speech": true,
+          "can_do_voice_conversion": false,
+          "can_use_style": false,
+          "can_use_speaker_boost": false,
+          "can_be_finetuned": false,
+          "serves_pro_voices": false,
+          "requires_alpha_access": false,
+          "max_characters_request_free_user": 5000,
+          "max_characters_request_subscribed_user": 5000,
+          "maximum_text_length_per_request": 5000,
+          "token_cost_factor": 1,
+          "concurrency_group": "standard",
+          "model_rates": {
+            "character_cost_multiplier": 1
+          },
+          "languages": [
+            {
+                "language_id": "en",
+                "name": "English"
+            }
+          ],
+          "supports_context": false,
+          "supports_speed": true,
+          "supports_similarity": false
+        }
+      ]
+  - status: 200
+    description: MiniMax models (provider=minimax)
+    example: |
+      [
+        {
+          "model_id": "speech-2.8-hd",
+          "name": "Speech 2.8 HD",
+          "description": "Latest generation with highest quality audio. Best for professional productions.",
+          "img": "https://cdn.hailuoai.video/...",
+          "badge": "newest",
+          "credit_ratio": 1
+        }
+      ]
+  - status: 200
+    description: "CapCut models (provider=capcut). credit_ratio is per-character rate (0 = free)."
+    example: |
+      [
+        {
+          "model_id": "capcut",
+          "name": "CapCut",
+          "description": "CapCut engine TTS",
+          "credit_ratio": 1,
+          "languages": ["en", "vi", "zh", "id", "es", "pt", "ja", "th"]
+        }
+      ]

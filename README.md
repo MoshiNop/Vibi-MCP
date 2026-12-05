@@ -45,6 +45,42 @@ Generated files are saved to the directory configured in `VIBI_OUTPUT_DIR` (or `
 
 ---
 
+## Use Without MCP (Command Line / Claude Cloud)
+
+Every MCP tool can also be run directly from the command line with `vibi_mcp/cli.py`.
+It calls the **same tool functions** as the MCP server, so all features behave identically
+(including `srt_to_speech` native mode, dialogue, dubbing, speech-to-text and voice changer).
+This is how Claude works when your PC is off: it clones this repo into its cloud workspace,
+runs the tool, and downloads the audio straight into that workspace.
+
+```bash
+python -m vibi_mcp.cli list                       # all tools
+python -m vibi_mcp.cli describe srt_to_speech     # parameters of one tool
+python -m vibi_mcp.cli check                      # verify the API key
+
+# SRT -> one timestamp-aligned MP3 (native mode)
+python -m vibi_mcp.cli --output-dir ./out srt_to_speech \
+  --set voice_id=VOICE_ID --set language_code=bn --set srt_file_path=lesson.srt
+
+# Any tool with JSON arguments
+python -m vibi_mcp.cli text_to_speech --json '{"voice_id": "VOICE_ID", "text": "Hello", "language_code": "en"}'
+```
+
+- The API key comes from the `VIBI_API_KEY` environment variable (or `.env`); it is never passed on the command line.
+- Output is JSON on stdout; errors are JSON on stderr with exit code 1 (exit code 2 = bad arguments).
+- `--set key=value` values are parsed as JSON unless the parameter is a string, so numeric voice IDs stay strings.
+
+### Letting Claude use it from the cloud (PC off)
+
+1. In Claude **Settings → Capabilities**, allow network access for code execution to
+   **package managers** (PyPI, for `httpx`) and the domain **`api.vibi.pro`** (API calls *and* audio downloads).
+2. Start a new chat and ask Claude to use the `MoshiNop/Vibi-MCP` repo. Claude clones it,
+   installs `requirements.txt`, and runs `python -m vibi_mcp.cli ...`.
+3. Give Claude the API key in that chat when asked (it is set as `VIBI_API_KEY` for the command only).
+   Do not commit the key; `.env` is git-ignored.
+
+---
+
 ## Deploying on Another PC
 
 See [SETUP_ANOTHER_PC.md](SETUP_ANOTHER_PC.md).
